@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Gerador de Contratos — ATAKUM</title>
+<style>
+  :root {
+    --azul: #1a3a5c;
+    --azul-medio: #2b5f8e;
+    --azul-claro: #e8f0f8;
+    --dourado: #c9a84c;
+    --cinza-escuro: #2d2d2d;
+    --cinza: #6b7280;
+    --cinza-claro: #f5f7fa;
+    --branco: #ffffff;
+    --borda: #d1dae6;
+    --radius: 8px;
+    --sombra: 0 2px 8px rgba(26,58,92,0.10);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--cinza-claro); color: var(--cinza-escuro); }
+  
+  header {
+    background: var(--azul); padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; height: 64px; box-shadow: 0 2px 12px rgba(0,0,0,0.18);
+  }
+  .header-marca { display: flex; align-items: center; gap: 12px; }
+  .logo-quadrado { width: 38px; height: 38px; background: var(--dourado); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 18px; color: var(--azul); }
+  .header-titulo { color: var(--branco); font-size: 1.05rem; font-weight: 600; }
+  .header-badge { background: rgba(201,168,76,0.18); border: 1px solid var(--dourado); color: var(--dourado); font-size: 0.72rem; font-weight: 600; padding: 3px 10px; border-radius: 20px; }
+
+  .container { max-width: 780px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+  .page-header { margin-bottom: 2rem; }
+  .page-header h1 { font-size: 1.55rem; font-weight: 700; color: var(--azul); margin-bottom: 0.3rem; }
+  .page-header p { color: var(--cinza); font-size: 0.92rem; }
+
+  .card { background: var(--branco); border-radius: var(--radius); border: 1px solid var(--borda); box-shadow: var(--sombra); margin-bottom: 1.5rem; overflow: hidden; }
+  .card-header { padding: 1.1rem 1.5rem; border-bottom: 1px solid var(--borda); display: flex; align-items: center; gap: 10px; background: #fafafa; }
+  .card-titulo { font-size: 0.95rem; font-weight: 600; color: var(--azul); }
+  .card-body { padding: 1.5rem; }
+
+  .campo-grupo { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+  .campo-grupo.col1 { grid-template-columns: 1fr; }
+  .campo { display: flex; flex-direction: column; gap: 5px; }
+  
+  label { font-size: 0.78rem; font-weight: 600; color: var(--cinza); text-transform: uppercase; letter-spacing: 0.05em; }
+  input, select { padding: 0.55rem 0.75rem; border: 1.5px solid var(--borda); border-radius: 6px; font-size: 0.9rem; color: var(--cinza-escuro); background: var(--branco); width: 100%; }
+  input:focus, select:focus { outline: none; border-color: var(--azul-medio); box-shadow: 0 0 0 3px rgba(43,95,142,0.12); }
+
+  .btn-submit {
+    background: var(--dourado); color: white; font-size: 0.95rem; font-weight: 600; padding: 0.75rem 2rem; border: none; border-radius: 6px; cursor: pointer; width: 100%; transition: background 0.15s; margin-top: 1rem;
+  }
+  .btn-submit:hover { background: #b8963d; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-marca">
+    <div class="logo-quadrado">AT</div>
+    <div>
+      <div class="header-titulo">ATAKUM</div>
+    </div>
+  </div>
+  <div class="header-badge">RH &amp; Sistema de Contratos</div>
+</header>
+
+<div class="container">
+  <div class="page-header">
+    <h1>Gerador Backend de Contratos</h1>
+    <p>Insira as informações do colaborador. O Flask processará o modelo corporativo em Word (.docx).</p>
+  </div>
+
+  <form method="POST" action="/">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-titulo">👤 Identificação do Trabalhador</div>
+      </div>
+      <div class="card-body">
+        <div class="campo-grupo col1">
+          <div class="campo">
+            <label>Nome Completo</label>
+            <input type="text" name="nome" placeholder="Ex: José Candomba" required/>
+          </div>
+        </div>
+        <div class="campo-grupo">
+          <div class="campo">
+            <label>Estado Civil</label>
+            <select name="estado_civil" required>
+              <option value="solteiro">Solteiro(a)</option>
+              <option value="casado">Casado(a)</option>
+              <option value="divorciado">Divorciado(a)</option>
+              <option value="viúvo">Viúvo(a)</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label>Data de Nascimento</label>
+            <input type="text" name="data_nascimento" placeholder="Ex: nascido aos 03 de setembro de 1996" required/>
+          </div>
+        </div>
+        <div class="campo-grupo">
+          <div class="campo">
+            <label>Naturalidade</label>
+            <input type="text" name="naturalidade" placeholder="Ex: Golf, província de Luanda" required/>
+          </div>
+          <div class="campo">
+            <label>Residência Actual</label>
+            <input type="text" name="residencia" placeholder="Ex: Luanda, bairro Calemba 2, Zona 3, Casa S/N" required/>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-titulo">🪪 Documentação Oficial</div>
+      </div>
+      <div class="card-body">
+        <div class="campo-grupo">
+          <div class="campo">
+            <label>Nº do Bilhete de Identidade / NIF</label>
+            <input type="text" name="bi" placeholder="Ex: 0434434343" required/>
+          </div>
+          <div class="campo">
+            <label>Validade do BI</label>
+            <input type="text" name="expe_bilhete" placeholder="Ex: 14/04/2035" required/>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-titulo">💼 Contrato, Função e Remuneração</div>
+      </div>
+      <div class="card-body">
+        <div class="campo-grupo col1">
+          <div class="campo">
+            <label>Cargo / Função</label>
+            <input type="text" name="funcao" placeholder="Ex: Administrator de redes" required/>
+          </div>
+        </div>
+        <div class="campo-grupo">
+          <div class="campo">
+            <label>Data de Início das Funções</label>
+            <input type="text" name="inicio_contrato" placeholder="Ex: 22 de outubro de 2025" required/>
+          </div>
+          <div class="campo">
+            <label>Data de Assinatura/Emissão</label>
+            <input type="text" name="data_emissao" placeholder="Ex: 23 de Fevereiro de 2026" required/>
+          </div>
+        </div>
+        <div class="campo-grupo col1">
+          <div class="campo">
+            <label>Salário Mensal Bruto (Apenas Números em Akz.)</label>
+            <input type="number" name="salario_num" placeholder="Ex: 245475" required/>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button type="submit" class="btn-submit">⚙️ Gerar e Descarregar Contrato Oficial (.docx)</button>
+  </form>
+</div>
+
+</body>
+</html>
